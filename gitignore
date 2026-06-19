@@ -1,0 +1,49 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+dist/
+build/
+
+# ── Environment ──
+.env
+.env.local
+firebase-credentials.json
+
+# ── Flutter ──
+client/.dart_tool/
+client/.packages
+client/build/
+client/.flutter-plugins
+client/.flutter-plugins-dependencies
+client/ios/Pods/
+client/ios/.symlinks/
+client/android/.gradle/
+client/android/app/debug/
+client/android/app/profile/
+client/android/app/release/
+*.g.dart
+*.freezed.dart
+
+# ── IDE ──
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# ── Data ──
+data-pipeline/data/raw/
+data-pipeline/data/processed/
+*.parquet
+*.pkl
+
+# ── Logs ──
+*.log
+logs/
+
+# ── Docker ──
+docker-compose.override.yml
