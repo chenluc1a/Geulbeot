@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* 글로벌 색상 변수 */
+  --c-damsodang: #8B3E2F; /* 적갈색 (낮) */
+  --c-seosingak: #1a3a5c; /* 남색 (밤) */
+  --c-gold: #c9a84c; /* 금색 */
+  --c-paper: #FBF6EE; /* 밝은 한지 배경 */
+  --c-cream: #F5F0E8; /* 약간 어두운 한지 */
+  --c-dark: #121212; /* 기본 다크 */
+  --c-ink: #2C2C2C; /* 먹물 텍스트 */
+  --c-brown: #5C4A3D; /* 옅은 먹물 */
+  --c-tan: #D4B8A8; /* 모래/장식 */
+  --c-accent: #9b6c4f;
+
+  /* 애니메이션 변수 */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s ease;
+}
+
+[data-theme='dark'] {
+  --c-paper: #161A23; /* 어두운 밤 배경 */
+  --c-cream: #1C2230; /* 약간 밝은 밤 */
+  --c-ink: #E8E0D0; /* 밝은 한지 텍스트 */
+  --c-brown: #8BA8C8; /* 밤 테마 부가 텍스트 */
+  --c-tan: #3F526D; /* 밤 테마 장식 */
+  --c-accent: #c9a84c; /* 금색 강조 */
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Pretendard', sans-serif;
+  background-color: #0f1115; /* 바깥 배경은 항상 어두움 (컨테이너 대비) */
+  color: var(--c-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 궁서/바탕체 포인트 텍스트 */
+.font-serif {
+  font-family: 'Noto Serif KR', serif;
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 공통 유틸리티 클래스 */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='light'] .glass-panel {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 테마 전환 시 부드러운 전환 효과 */
+.theme-transition * {
+  transition: background-color var(--transition-normal), color var(--transition-normal), border-color var(--transition-normal);
+}
